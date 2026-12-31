@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>化工原理 · 干燥作业 第1~2题 · 倒推题目 + 完整解析</title>
+<style>
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#eef2f7;color:#17212e;font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 34px}
+a{color:#1f6fd0}
+sub,sup{font-size:.72em;line-height:0}
+
+/* ---------- hero ---------- */
+.hero{margin:0 -12px 12px;padding:18px 18px 16px;border-radius:0 0 22px 22px;color:#fff;background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 55%,#3aa6d8 100%);box-shadow:0 8px 20px rgba(26,85,176,.22)}
+.kicker{font-size:11.5px;letter-spacing:.03em;opacity:.88;margin-bottom:6px}
+.hero h1{margin:0 0 6px;font-size:21px;line-height:1.34;font-weight:800}
+.hero .sub{margin:0 0 10px;font-size:12.5px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.38);padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+
+/* ---------- toc ---------- */
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.toc a{font-size:12px;background:#fff;border:1px solid #d5e2f0;border-radius:999px;padding:3px 10px;text-decoration:none;color:#1a5fb0;font-weight:700;box-shadow:0 1px 3px rgba(23,33,46,.05)}
+
+/* ---------- cards ---------- */
+.card,.qcard{background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 2px 10px rgba(23,33,46,.06);border:1px solid #e3eaf3}
+.qcard{border-top:4px solid #2f7fd0}
+h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:17px;line-height:1.38;font-weight:800;color:#10243d}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:#1f6fd0;color:#fff;font-size:14px;font-weight:800;flex:none}
+h2 .ans{display:inline-block;background:#e2f6ec;color:#0d7a52;border:1px solid #9fdcbd;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+h2 .tt{flex:0 1 auto;min-width:0}
+
+p{margin:0 0 8px}
+.lead{font-size:14px;color:#33465c}
+ul.bl{margin:0;padding:0;list-style:none}
+ul.bl li{position:relative;padding-left:15px;margin:0 0 8px;font-size:14px}
+ul.bl li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:#2f7fd0}
+ul.given{margin:0;padding:0;list-style:none}
+ul.given li{position:relative;padding-left:15px;margin:0 0 6px;font-size:14px}
+ul.given li::before{content:"▸";position:absolute;left:0;top:0;color:#2f7fd0;font-weight:800}
+
+.step{display:flex;gap:8px;margin:0 0 8px}
+.step .k{flex:none;width:22px;height:22px;border-radius:50%;background:#e7f0fb;color:#1a5fb0;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step .t{flex:1;min-width:0;font-size:14.2px}
+
+.formula{margin:8px 0 10px;padding:9px 6px;background:#f3f8fe;border:1px solid #d3e3f6;border-left:4px solid #2f7fd0;border-radius:8px;text-align:center;font-size:15.5px;line-height:2.15;color:#12315a;overflow-x:auto}
+.formula.sm{font-size:14px;line-height:2}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.16;margin:0 .2em;font-size:.95em}
+.frac .num{border-bottom:1.3px solid currentColor;padding:0 .28em .07em}
+.frac .den{padding:.1em .28em 0}
+.ov{text-decoration:overline}
+
+.ok,.bad,.tip,.note{margin:9px 0 0;padding:8px 11px;border-radius:8px;font-size:13.6px;line-height:1.68}
+.ok{background:#eaf8f0;border-left:4px solid #16a36a}
+.tip{background:#fff7e2;border-left:4px solid #e8a91c}
+.bad{background:#fdeeec;border-left:4px solid #d9534f}
+.note{background:#f1f5f9;border-left:4px solid #94a3b8}
+
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:4px;vertical-align:2px}
+.pill.alt{background:#efe9fd;color:#5b32b0;border:1px solid #c9b5f3}
+.pill.core{background:#e3f0fd;color:#14539e;border:1px solid #a9cdf5}
+.optblock{margin:10px 0 0;padding:9px 11px;border:1.5px dashed #c9b5f3;border-radius:10px;background:#faf8ff;font-size:13.5px}
+
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 4px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.55}
+table.tbl th,table.tbl td{border:1px solid #d9e3ee;padding:5px 6px;text-align:left;vertical-align:top;word-break:break-word}
+table.tbl th{background:#eef4fb;color:#20456f;font-weight:700}
+table.tbl td.c{text-align:center}
+
+/* ---------- figure ---------- */
+.fig{margin:10px 0 4px;padding:8px 6px 6px;background:#fff;border:1px solid #dbe5f0;border-radius:12px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{margin:5px 0 0;text-align:center;font-size:12px;color:#5b6b7d;line-height:1.45}
+.legend{display:flex;flex-wrap:wrap;gap:3px 10px;justify-content:center;margin:6px 0 0;font-size:11.5px;color:#4d5f73}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.legend i.ln{width:14px;height:0;border-top:2.5px solid;border-radius:0;vertical-align:3px}
+
+/* svg text styles */
+svg text{font-family:inherit}
+.g{stroke:#dbe6f2;stroke-width:.7;stroke-dasharray:2 3;fill:none}
+.ax{stroke:#334155;stroke-width:1.3;fill:none}
+.hy{stroke:#7f93a8;stroke-width:1;fill:none}
+.dome{fill:rgba(59,130,246,.08);stroke:#2563eb;stroke-width:1.7}
+.tie{stroke:#16a34a;stroke-width:2;fill:none}
+.fs{stroke:#e08a1e;stroke-width:1.6;fill:none}
+.vl{font-size:13px;font-weight:800;fill:#1e293b}
+.pl{font-size:11.5px;font-weight:800}
+.tk{font-size:8.5px;fill:#94a6b8}
+.st{font-size:8.6px;fill:#64748b}
+.al{font-size:9px;fill:#7a8ea3}
+
+/* ---------- source box (公式出处 + 原图) ---------- */
+.srcbox{margin:12px 0 0;padding:8px 9px 7px;border:1px solid #d6e3f3;border-radius:11px;background:#f8fbff}
+.srchd{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#14539e;line-height:1.45;margin-bottom:6px}
+.srchd .fid{font-size:10.5px;font-weight:800;background:#1f6fd0;color:#fff;border-radius:5px;padding:0 5px}
+.srchd .ft{font-weight:800}
+.srcrow{display:flex;flex-wrap:wrap;gap:6px}
+.th{width:70px;flex:none;display:block;border:0;padding:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.th .box{display:block;width:70px;height:92px;border-radius:7px;overflow:hidden;border:1px solid #c7d7e8;background:#e8eef6}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .tc{display:block;margin-top:3px;font-size:10px;line-height:1.3;color:#4a5c70}
+.srchint{font-size:11px;color:#7a8b9d;margin-top:5px}
+@media (max-width:380px){
+  .th{width:64px}
+  .th .box{width:64px;height:84px}
+  .th .tc{font-size:9.6px}
+}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;background:#080e17;padding:12px 10px 16px}
+#lb.on{display:flex}
+#lb .lbtop{display:flex;justify-content:space-between;align-items:center;color:#cdd9e6;font-size:12px;margin-bottom:6px}
+#lb .lbx{background:rgba(255,255,255,.15);border:0;color:#fff;font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer;line-height:1}
+#lb img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:6px;background:#0c1420}
+#lb .lbcap{color:#dbe6f2;font-size:12.5px;text-align:center;margin-top:8px;line-height:1.45}
+
+.foot{margin:6px 2px 0;font-size:12px;color:#5b6b7d;line-height:1.65}
+.foot p{margin:0 0 6px}
+.foot b{color:#33465c}
+
+table.tbl.tight{font-size:11.6px;table-layout:fixed}
+table.tbl.fml{font-size:12px;table-layout:fixed}
+table.tbl.fml th,table.tbl.fml td{word-break:normal;overflow-wrap:break-word;padding:4px 5px}
+table.tbl.tight th,table.tbl.tight td{word-break:normal;overflow-wrap:break-word;padding:4px 5px}
+.chain{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0;font-size:11.8px;font-weight:700;line-height:1.5}
+.chain span{background:#eef4fb;border:1px solid #cfdff2;border-radius:8px;padding:3px 7px;color:#14539e}
+.chain i{font-style:normal;color:#7a8ba0;font-weight:800;align-self:center}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">化工原理（下册）· 第 5 章 干燥 · 干燥作业 第 1–2 题</div>
+  <h1>干燥作业两题：按答案倒推题目 + 零基础完整解析</h1>
+  <p class="sub">题目是从手写答案反推的 · 每条公式都带出处原图（教材 / 课件）· 顺手挑出原答案里的 2 个错</p>
+  <div class="chips">
+    <span class="chip">① W ≈ 588 kg/h</span>
+    <span class="chip">① L₀ ≈ 39793 kg/h</span>
+    <span class="chip">① V ≈ 3.33×10⁴ m³/h</span>
+    <span class="chip">② L ≈ 424 kg/s</span>
+    <span class="chip">② G₂ ≈ 10.10 kg/s</span>
+    <span class="chip">② W ≈ 9.90 kg/s</span>
+  </div>
+</header>
+<nav class="toc">
+  <a href="#s-su">速览</a><a href="#s-ti">倒推题目</a><a href="#s-bu">零基础</a><a href="#q1">第 1 题</a><a href="#q2">第 2 题</a><a href="#s-hui">模板</a><a href="#s-keng">坑</a><a href="#s-f">公式出处</a>
+</nav>
+
+<section class="card" id="s-su">
+  <h2><span class="no">速</span>两题答案速览：手写答案 vs 用站内口径重算</h2>
+  <p class="lead">左边是你拍的答案手稿的结果，右边是我按复习站「必考核心」四条公式（dry-f1 ~ dry-f4）重算的结果。大多数只是舍入不同；<b>只有第 1 题第 (3) 问差了约 1.5%，是两个真问题</b>（第 1 题第 6、7 步和「坑」表里讲）。</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:23%">题 · 问</th><th>手写答案</th><th>复算</th><th style="width:22%">判定</th></tr>
+    <tr><td><b>1</b>-(1) W</td><td>588.23 kg/h</td><td>588.07 kg/h</td><td>✓ 一样（舍入）</td></tr>
+    <tr><td><b>1</b>-(2) L₀</td><td>39803.56 kg/h</td><td>39792.6 kg/h</td><td>✓ 一样（舍入）</td></tr>
+    <tr><td><b>1</b>-(3) V₀</td><td>33765.36 m³/h</td><td><b>33278 m³/h</b></td><td style="color:#b3261e">✗ 手写高约 1.5%</td></tr>
+    <tr><td><b>2</b>-(1) L</td><td>424.85 kg/s</td><td>424.2 kg/s</td><td>✓ 一样（舍入）</td></tr>
+    <tr><td><b>2</b>-(2) G₂</td><td>10.1010 kg/s</td><td>10.101 kg/s</td><td>✓ 一致</td></tr>
+    <tr><td><b>2</b>-(3) W</td><td>9.899 kg/s</td><td>9.899 kg/s</td><td>✓ 一致</td></tr>
+  </table></div>
+  <div class="note">重算用的常数：P = 101.325 kPa = 101325 Pa；0.622 = 18/29；v<sub>H</sub> 用站内式 v<sub>H</sub> = (1/29 + H/18)×22.4×(273+t)/273×(101.3/P)。</div>
+</section>
+
+<section class="card" id="s-ti">
+  <h2><span class="no">题</span>按手写答案倒推出来的题目</h2>
+  <p class="lead">答案手稿只写了算式、没抄题面。下面按算式里出现的量还原成题目：<b>带 ★ 的是手稿上明写着的已知量</b>；没带 ★ 的（「常压」「连续」这类）是按常规题的写法补的，不影响计算。</p>
+
+  <div class="optblock">
+    <span class="pill alt">第 1 题</span><b>（干燥作业第 1 题 · 给的是产品量 G₂）</b><br>
+    在常压（101.325 kPa）下用连续干燥器干燥某湿物料。湿物料初始湿基含水量 w₁ = 12%★，干燥后产品湿基含水量 w₂ = 0.5%★，<b>干燥产品产量 G₂ = 4500 kg/h</b>★。新鲜空气温度 t₀ = 20 ℃★、湿度 H₀ = 0.015 kg 水汽/kg 干气★，经预热器预热到 t₁ = 60 ℃★ 后进入干燥器（预热只升温不增湿，H₁ = H₀★）；出干燥器的废气湿度 H₂ = 0.030 kg 水汽/kg 干气★。试求：<br>
+    （1）水分蒸发量 W（kg/h）；<br>
+    （2）新鲜空气用量 L₀（kg/h）；<br>
+    （3）新鲜空气的体积消耗量 V₀（m³/h）。
+  </div>
+  <div class="fig"><svg viewBox="0 0 360 192" role="img" aria-label="第1题流程：新鲜空气经预热器进入干燥器，湿物料进干燥器，出来产品和废气"><defs><marker id="arw" markerWidth="7" markerHeight="7" refX="5.4" refY="3.2" orient="auto"><path d="M0,0 L6.4,3.2 L0,6.4 z" fill="#8b98a8"/></marker></defs>
+<rect x="158" y="4" width="134" height="184" rx="12" fill="#f8fbff" stroke="#7fa7d6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="225" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#14539e">干燥器</text>
+<text x="225" y="47" text-anchor="middle" font-size="8.6" fill="#5b6b7d">空气 H₁ → H₂</text>
+<text x="225" y="60" text-anchor="middle" font-size="8.6" fill="#5b6b7d">物料 w₁ → w₂</text>
+
+<rect x="2" y="8" width="94" height="46" rx="9" fill="#fff6e5" stroke="#e0a03a" stroke-width="1.2"/>
+<text x="49" y="25" text-anchor="middle" font-size="10" font-weight="800" fill="#8a5300">新鲜空气</text>
+<text x="49" y="41" text-anchor="middle" font-size="8.4" fill="#9a6a1f">t₀=20℃ · H₀=0.015</text>
+
+<path d="M96,31 H104" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+<rect x="106" y="8" width="44" height="46" rx="9" fill="#eaf5ff" stroke="#4a9be0" stroke-width="1.2"/>
+<text x="128" y="23" text-anchor="middle" font-size="9" font-weight="800" fill="#14539e">预热器</text>
+<text x="128" y="36" text-anchor="middle" font-size="8" fill="#356a9c">t₁=60℃</text>
+<text x="128" y="48" text-anchor="middle" font-size="8" fill="#356a9c">H₁=H₀</text>
+<text x="128" y="68" text-anchor="middle" font-size="7.6" fill="#7a8b9d">只升温 · 不增湿</text>
+<path d="M150,31 H156" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+
+<rect x="2" y="118" width="94" height="50" rx="9" fill="#fff6e5" stroke="#e0a03a" stroke-width="1.2"/>
+<text x="49" y="136" text-anchor="middle" font-size="10" font-weight="800" fill="#8a5300">湿物料</text>
+<text x="49" y="150" text-anchor="middle" font-size="8.6" fill="#9a6a1f">w₁=0.12</text>
+<text x="49" y="162" text-anchor="middle" font-size="8" fill="#9a6a1f">（G₁ 不用求）</text>
+<path d="M96,143 H156" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+
+<path d="M292,32 H310" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+<text x="314" y="30" font-size="10" font-weight="800" fill="#0d7a52">废气</text>
+<text x="314" y="44" font-size="8.4" fill="#1f7a5a">H₂=0.030</text>
+
+<path d="M292,143 H310" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+<text x="314" y="134" font-size="10" font-weight="800" fill="#14539e">产品</text>
+<text x="314" y="148" font-size="8.4" fill="#2b5f96">G₂=4500</text>
+<text x="314" y="160" font-size="8.4" fill="#2b5f96">w₂=0.005</text>
+</svg><div class="cap">图 1 · 第 1 题流程：新鲜空气先过预热器（只升温不增湿，H₁=H₀），再进干燥器；出来废气和产品</div></div>
+
+  <div class="optblock" style="margin-top:14px">
+    <span class="pill alt">第 2 题</span><b>（干燥作业第 2 题 · 用 φ 和 p<sub>s</sub> 求湿度）</b><br>
+    在常压（P = 101.325 kPa★）下用空气干燥某湿物料，湿物料处理量 G₁ = 20 kg/s★，初始湿基含水量 w₁ = 50%★，干燥后 w₂ = 1%★。进干燥器的空气：相对湿度 φ₁ = 0.3★（手稿写作 ψ₁），该温度下水的饱和蒸气压 p<sub>s1</sub> = 3000 Pa★；离开干燥器时：φ₂ = 0.5★，p<sub>s2</sub> = 9000 Pa★。试求：<br>
+    （1）空气消耗量 L（kg/s）；<br>
+    （2）干燥产品量 G₂（kg/s）；<br>
+    （3）水分蒸发量 W（kg/s）。
+  </div>
+  <div class="fig"><svg viewBox="0 0 360 192" role="img" aria-label="第2题流程：空气用相对湿度和饱和蒸气压给状态，进入干燥器"><defs><marker id="arw" markerWidth="7" markerHeight="7" refX="5.4" refY="3.2" orient="auto"><path d="M0,0 L6.4,3.2 L0,6.4 z" fill="#8b98a8"/></marker></defs>
+<rect x="118" y="4" width="140" height="184" rx="12" fill="#f8fbff" stroke="#7fa7d6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="188" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#14539e">干燥器</text>
+<text x="188" y="47" text-anchor="middle" font-size="8.6" fill="#5b6b7d">空气 H₁ → H₂</text>
+<text x="188" y="60" text-anchor="middle" font-size="8.6" fill="#5b6b7d">物料 w₁ → w₂</text>
+
+<rect x="2" y="12" width="102" height="52" rx="9" fill="#fff6e5" stroke="#e0a03a" stroke-width="1.2"/>
+<text x="53" y="28" text-anchor="middle" font-size="9.6" font-weight="800" fill="#8a5300">湿物料 G₁=20 kg/s</text>
+<text x="53" y="42" text-anchor="middle" font-size="8.6" fill="#9a6a1f">w₁=0.5</text>
+<text x="53" y="55" text-anchor="middle" font-size="8.6" fill="#9a6a1f">（G_c 先算）</text>
+<path d="M104,38 H116" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+
+<rect x="2" y="110" width="102" height="56" rx="9" fill="#eaf5ff" stroke="#4a9be0" stroke-width="1.2"/>
+<text x="53" y="126" text-anchor="middle" font-size="9.6" font-weight="800" fill="#14539e">空气（进口）</text>
+<text x="53" y="140" text-anchor="middle" font-size="8.6" fill="#356a9c">φ₁=0.3</text>
+<text x="53" y="153" text-anchor="middle" font-size="8.6" fill="#356a9c">p_s1=3000 Pa</text>
+<path d="M104,138 H116" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+
+<path d="M258,38 H272" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+<text x="276" y="36" font-size="10" font-weight="800" fill="#0d7a52">废气</text>
+<text x="276" y="50" font-size="8.4" fill="#1f7a5a">φ₂=0.5</text>
+<text x="276" y="62" font-size="8.4" fill="#1f7a5a">p_s2=9000 Pa</text>
+<text x="276" y="74" font-size="8.4" fill="#1f7a5a">→ 先算 H₁、H₂</text>
+
+<path d="M258,138 H272" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/>
+<text x="276" y="132" font-size="10" font-weight="800" fill="#14539e">产品</text>
+<text x="276" y="146" font-size="8.4" fill="#2b5f96">G₂ = ?</text>
+<text x="276" y="158" font-size="8.4" fill="#2b5f96">w₂=0.01</text>
+</svg><div class="cap">图 2 · 第 2 题流程：没有预热器，空气直接进干燥器；已知 φ 和 p_s，φ·p_s 就是水汽分压</div></div>
+  <div class="tip"><b>倒推的依据：</b>① 手稿第一行写了 t₀、t₁、H₀、H₁=H₀、H₂、w₁、w₂、G₂=4500 —— 题面必给这些；② 三问问的正是 W、L₀、V；③ 第 2 题手稿里出现的 P = 101.325 kPa、ψ、P_s、w₁、w₂、G₁ 正好就是已知条件。<b>两题是同一个母题「干燥器物料衡算」，10 分。</b></div>
+</section>
+
+<section class="card" id="s-bu">
+  <h2><span class="no">补</span>零基础补课：8 个量一句话讲清</h2>
+  <ul class="bl">
+    <li><b>湿基含水量 w：</b>水 ÷ <i>湿料总重</i>（连水一起称，题上给的都是它）。<b>干基含水量 X：</b>水 ÷ <i>绝干料重</i>。换算：X = w/(1−w)。</li>
+    <li><b>为什么要换成 X：</b>干燥时水一直跑掉、湿料总重一直在变，只有「绝干固体 G<sub>c</sub>」从头到尾不变 → 衡算只能拿 G<sub>c</sub> 当基准。</li>
+    <li><b>G<sub>c</sub> 怎么来：</b>G<sub>c</sub> = G₁(1−w₁) = G₂(1−w₂)。给湿料量 G₁ 就乘 (1−w₁)，给产品量 G₂ 就乘 (1−w₂) —— 第 1 题给的是 G₂，别乘错。</li>
+    <li><b>湿度 H：</b>每 1 kg <i>绝干空气</i>里夹着多少 kg 水汽（kg 水/kg 干气）。干气不增不减、水汽一路加，所以湿空气的账都按干气算。</li>
+    <li><b>φ 和 p<sub>s</sub> 怎么变成 H：</b>φ = p<sub>v</sub>/p<sub>s</sub>（水汽分压 ÷ 饱和蒸气压），把 p<sub>v</sub> = φ·p<sub>s</sub> 代进去就得到（式 5-2）：<br>H = 0.622 <span class="frac"><span class="num">p<sub>v</sub></span><span class="den">P − p<sub>v</sub></span></span> = 0.622 <span class="frac"><span class="num">φ p<sub>s</sub></span><span class="den">P − φ p<sub>s</sub></span></span><br>单位要一致：p<sub>s</sub> 用 Pa，P 就用 101325 Pa。</li>
+    <li><b>物料衡算一句话：</b>W = G<sub>c</sub>(X₁−X₂) = L(H₂−H₁)。左边是「物料丢掉的水」，右边是「空气带走的水」。</li>
+    <li><b>L 和 L₀ 差什么：</b>L 是绝干空气（kg 干气/h），L₀ = L(1+H₀) 是新鲜湿空气（连水汽一起称）。预热器只加热，H₁ = H₀。</li>
+    <li><b>v<sub>H</sub> 和 V：</b>v<sub>H</sub> 是「1 kg 干气 + 它带的 H kg 水汽」在温度 t 时占的体积（m³/kg 干气）；所以体积 V = L × v<sub>H</sub>，乘的是绝干气 L。</li>
+  </ul>
+  <div class="chain">
+    <span>w₁, w₂</span><i>→</i><span>X₁, X₂ = w/(1−w)</span><i>→</i><span>G<sub>c</sub> = G(1−w)</span><i>→</i><span>W = G<sub>c</sub>(X₁−X₂)</span><i>→</i><span>L = W/(H₂−H₁)</span><i>→</i><span>L₀ = L(1+H₀)</span><i>→</i><span>v<sub>H</sub> → V = L·v<sub>H</sub></span>
+  </div>
+</section>
+
+<!-- ============ 第 1 题 ============ -->
+<section class="qcard" id="q1">
+  <h2><span class="no">1</span><span class="tt">第 1 题：求 W、L₀、V</span><span class="ans">W ≈ 588.1 kg/h</span></h2>
+
+  <div class="step"><span class="k">1</span><div class="t"><b>湿基 → 干基。</b>用 X = w/(1−w)：<br>
+    X₁ = 0.12/(1−0.12) = 0.12/0.88 = 0.13636 kg 水/kg 干料<br>
+    X₂ = 0.005/(1−0.005) = 0.005/0.995 = 0.005025 kg 水/kg 干料</div></div>
+  <div class="formula">X = <span class="frac"><span class="num">w</span><span class="den">1 − w</span></span>　（式 5-18）</div>
+  <div class="srcbox"><div class="srchd"><span class="fid">dry-f3</span><span class="ft">湿基 w ↔ 干基 X · 式(5-18)~(5-20a)</span></div><div class="srcrow"><button type="button" class="th" data-img="IMG_9675" data-cap="教材 p.288 · 5.2 干燥物料衡算：湿基含水量 w 与干基含水量 X 的换算"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9675.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9675.webp" data-k="IMG_9675" alt="教材 p.288 湿基与干基换算"></span><span class="tc">教材 p.288<br>湿基↔干基</span></button><button type="button" class="th" data-img="IMG_9676" data-cap="教材 p.289 · 5.2.2 干燥系统流程与物料衡算（G_c = G₁(1−w₁) = G₂(1−w₂)）"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9676.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9676.webp" data-k="IMG_9676" alt="教材 p.289 干燥系统流程"></span><span class="tc">教材 p.289<br>流程与衡算</span></button><button type="button" class="th" data-img="p75" data-cap="课件 P75 · 干燥物料衡算：湿基含水量与干基含水量"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/pdf/p75.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/pdf/p75.webp" data-k="p75" alt="课件 P75 湿基与干基"></span><span class="tc">课件 P75<br>湿基→干基</span></button></div><div class="srchint">👆 点缩略图看整页原图（可双指放大）</div></div>
+
+  <div class="step"><span class="k">2</span><div class="t"><b>先算绝干料 G<sub>c</sub>。</b>题给的是<b>产品</b> G₂ = 4500 kg/h（不是进料！），它的含水率是 w₂：<br>
+    G<sub>c</sub> = G₂(1−w₂) = 4500 × (1 − 0.005) = 4500 × 0.995 = 4477.5 kg/h</div></div>
+
+  <div class="step"><span class="k">3</span><div class="t"><b>水分蒸发量 W。</b>物料丢掉的水：<br>
+    W = G<sub>c</sub>(X₁ − X₂) = 4477.5 × (0.13636 − 0.005025) = 4477.5 × 0.131339 = 588.07 kg/h</div></div>
+  <div class="formula">W = G<sub>c</sub>(X<sub>1</sub> − X<sub>2</sub>) = 4477.5 × (0.13636 − 0.005025) = <b>588.07 kg/h</b></div>
+
+  <div class="step"><span class="k">4</span><div class="t"><b>绝干空气量 L。</b>预热器只加热不增湿 → 进干燥器的 H₁ = H₀ = 0.015；空气带走的水 = W：<br>
+    L = W/(H₂ − H₁) = 588.07/(0.030 − 0.015) = 588.07/0.015 = 39204.5 kg 干气/h</div></div>
+  <div class="srcbox"><div class="srchd"><span class="fid">dry-f4</span><span class="ft">干燥器物料衡算 W、L、L₀ 与体积风量 V_湿 · 式(5-23)(5-24)</span></div><div class="srcrow"><button type="button" class="th" data-img="IMG_9676" data-cap="教材 p.289 · 5.2.2 干燥系统流程与物料衡算（W = L(H₂−H₁)）"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9676.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9676.webp" data-k="IMG_9676" alt="教材 p.289 干燥系统流程"></span><span class="tc">教材 p.289<br>流程与衡算</span></button><button type="button" class="th" data-img="IMG_9677" data-cap="教材 p.290 · 水分蒸发量 W、空气用量 L 与产品量 G₂ 的公式"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9677.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9677.webp" data-k="IMG_9677" alt="教材 p.290 W L G2 公式"></span><span class="tc">教材 p.290<br>W / L / G₂</span></button><button type="button" class="th" data-img="IMG_9678" data-cap="教材 p.291 · 例 5-6：冬夏新鲜空气风量对比"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9678.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9678.webp" data-k="IMG_9678" alt="教材 p.291 例5-6"></span><span class="tc">教材 p.291<br>例 5-6 风量</span></button><button type="button" class="th" data-img="p76" data-cap="课件 P76 · 干燥物料衡算：W、L、G₂ 公式与例题（手写标「考大题 10 分」）"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/pdf/p76.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/pdf/p76.webp" data-k="p76" alt="课件 P76 W L G2 例题"></span><span class="tc">课件 P76<br>W/L/G₂ 例题</span></button></div><div class="srchint">👆 点缩略图看整页原图（可双指放大）</div></div>
+
+  <div class="step"><span class="k">5</span><div class="t"><b>新鲜空气用量 L₀。</b>把绝干气换算成「连水汽一起称」的新鲜湿空气：<br>
+    L₀ = L(1 + H₀) = 39204.5 × (1 + 0.015) = 39204.5 × 1.015 = 39792.6 kg/h</div></div>
+  <div class="tip"><b>L 和 L₀ 别混：</b>L = 39204.5 kg 干气/h，L₀ = 39792.6 kg 湿气/h，差的那 1.5% 就是 H₀ 带的水汽。</div>
+  <div class="formula">L<sub>0</sub> = L(1 + H<sub>0</sub>) = 39204.5 × 1.015 = <b>39792.6 kg/h</b></div>
+
+  <div class="step"><span class="k">6</span><div class="t"><b>湿比容 v<sub>H</sub>。</b>按<b>新鲜空气</b>状态算：t₀ = 20 ℃、H₀ = 0.015（不是 t₁ = 60 ℃！）：<br>
+    v<sub>H</sub> = (1/29 + H₀/18) × 22.4 × (273 + t₀)/273 × (101.3/P)<br>
+    = (0.034483 + 0.000833) × 22.4 × 293/273 × (101.3/101.325)<br>
+    = 0.791080 × 1.073260 × 0.999753 = 0.8488 m³/kg 干气<br>
+    教材常压近似式也对得上：v<sub>H</sub> ≈ (0.772 + 1.244 H₀)(273+t₀)/273 = 0.8486</div></div>
+  <div class="formula sm">v<sub>H</sub> = ( <span class="frac"><span class="num">1</span><span class="den">29</span></span> + <span class="frac"><span class="num">H</span><span class="den">18</span></span> ) × 22.4 × <span class="frac"><span class="num">273 + t</span><span class="den">273</span></span> × <span class="frac"><span class="num">101.3</span><span class="den">P</span></span>　（式 5-6）</div>
+  <div class="srcbox"><div class="srchd"><span class="fid">dry-f2</span><span class="ft">湿比容 v_H、湿比热容 c_H 与湿焓 I · 式(5-6)~(5-8b)</span></div><div class="srcrow"><button type="button" class="th" data-img="IMG_9669" data-cap="教材 p.277 · 湿比容 v_H 式(5-6)、湿比热容 c_H 与湿焓 I 的定义"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9669.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9669.webp" data-k="IMG_9669" alt="教材 p.277 湿比容"></span><span class="tc">教材 p.277<br>v<sub>H</sub> 式(5-6)</span></button><button type="button" class="th" data-img="IMG_9670" data-cap="教材 p.278 · 湿焓公式 式(5-8b) 与湿空气物性例题 5-1"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9670.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9670.webp" data-k="IMG_9670" alt="教材 p.278 湿焓"></span><span class="tc">教材 p.278<br>湿焓式(5-8b)</span></button><button type="button" class="th" data-img="p70" data-cap="课件 P70 · 湿空气性质：相对湿度 φ、比容 v_H 与干燥原理"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/pdf/p70.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/pdf/p70.webp" data-k="p70" alt="课件 P70 相对湿度与比容"></span><span class="tc">课件 P70<br>φ 与 v<sub>H</sub></span></button><button type="button" class="th" data-img="p71" data-cap="课件 P71 · 湿空气性质：比热容 c_H、湿焓 I 与干湿球温度"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/pdf/p71.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/pdf/p71.webp" data-k="p71" alt="课件 P71 比热容湿焓"></span><span class="tc">课件 P71<br>c_H · I</span></button></div><div class="srchint">👆 点缩略图看整页原图（可双指放大）</div></div>
+
+  <div class="step"><span class="k">7</span><div class="t"><b>新鲜空气体积消耗量 V。</b>v<sub>H</sub> 是「每 1 kg 干气」连同它带的水汽一起占的体积 → 直接乘绝干气 L：<br>
+    V = L · v<sub>H</sub> = 39204.5 × 0.8488 = 33278 m³/h ≈ 3.33×10⁴ m³/h</div></div>
+  <div class="formula">V = L · v<sub>H</sub> = 39204.5 × 0.8488 = <b>33278 m³/h</b></div>
+  <div class="bad"><b>手写答案这里错了：</b>手稿写的是 V₀ = L₀·v<sub>H</sub> = 39803.56 × 0.8483 = 33765.36 m³/h，比正确值高了约 1.5%。两个原因：<br>
+    ① 乘的是 L₀（湿空气）不是 L（绝干气）—— v<sub>H</sub> 本身已经含了水汽，再乘 L₀ 等于把水汽算了两遍；<br>
+    ② v<sub>H</sub> 的系数写成 1.224，应为 1.244（0.8483 应为 0.8486 / 0.8488）。</div>
+
+  <div class="optblock">
+    <b>手写答案 vs 复算（第 1 题）</b>
+    <div class="tblwrap"><table class="tbl tight">
+      <colgroup><col style="width:13%"><col style="width:25%"><col style="width:30%"><col style="width:32%"></colgroup>
+      <tr><th>量</th><th>手写</th><th>复算</th><th>差在哪</th></tr>
+      <tr><td>X₁</td><td>0.1364</td><td>0.13636</td><td>四舍五入到 4 位</td></tr>
+      <tr><td>G<sub>c</sub></td><td>4477.5</td><td>4477.5</td><td>一致</td></tr>
+      <tr><td>W</td><td>588.23</td><td>588.07</td><td>用 0.1364 代入，无伤大雅</td></tr>
+      <tr><td>L</td><td>39215.33</td><td>39204.5</td><td>同上</td></tr>
+      <tr><td>L₀</td><td>39803.56</td><td>39792.6</td><td>同上</td></tr>
+      <tr><td>v<sub>H</sub></td><td>0.8483</td><td>0.8488（近似式 0.8486）</td><td>1.224 → 1.244</td></tr>
+      <tr><td>V</td><td>33765.36</td><td>33278</td><td>乘了 L₀（见第 7 步）</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ 第 2 题 ============ -->
+<section class="qcard" id="q2">
+  <h2><span class="no">2</span><span class="tt">第 2 题：求 L、G₂、W</span><span class="ans">L ≈ 424 kg/s</span></h2>
+
+  <div class="step"><span class="k">1</span><div class="t"><b>湿基 → 干基。</b><br>
+    X₁ = 0.5/(1−0.5) = 0.5/0.5 = 1 kg 水/kg 干料<br>
+    X₂ = 0.01/(1−0.01) = 0.01/0.99 = 0.0101 kg 水/kg 干料</div></div>
+
+  <div class="step"><span class="k">2</span><div class="t"><b>由 φ、p<sub>s</sub> 求湿度 H₁、H₂。</b>先把 φ·p<sub>s</sub> 乘出来当水汽分压 p<sub>v</sub>，再代 H 的式子：<br>
+    H₁ = 0.622×0.3×3000 / (101325 − 0.3×3000) = 559.8 / 100425 = 0.00557<br>
+    H₂ = 0.622×0.5×9000 / (101325 − 0.5×9000) = 2799 / 96825 = 0.02891</div></div>
+  <div class="formula sm">H = 0.622 <span class="frac"><span class="num">φ p<sub>s</sub></span><span class="den">P − φ p<sub>s</sub></span></span>　（式 5-2）</div>
+  <div class="tip"><b>单位坑：</b>p<sub>s</sub> 给的是 Pa（3000、9000），P 就必须用 <b>101325 Pa</b>；写成 101.325 会差 1000 倍。0.622 = 18/29（水的摩尔质量/空气平均摩尔质量）。</div>
+  <div class="srcbox"><div class="srchd"><span class="fid">dry-f1</span><span class="ft">湿空气绝干湿度 H 与相对湿度 φ · 式(5-2)~(5-5)</span></div><div class="srcrow"><button type="button" class="th" data-img="IMG_9668" data-cap="教材 p.276 · 湿空气性质：绝干湿度 H 式(5-2) 与相对湿度 φ 式(5-4)"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9668.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9668.webp" data-k="IMG_9668" alt="教材 p.276 湿度与相对湿度"></span><span class="tc">教材 p.276<br>式(5-2)(5-4)</span></button><button type="button" class="th" data-img="IMG_9669" data-cap="教材 p.277 · 湿比容 v_H 式(5-6)、湿比热容 c_H 与湿焓 I 定义"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9669.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9669.webp" data-k="IMG_9669" alt="教材 p.277 湿比容与湿度"></span><span class="tc">教材 p.277<br>H 的换算</span></button><button type="button" class="th" data-img="p69" data-cap="课件 P69 · 湿空气性质：绝对湿度 H 与饱和湿度 H_s"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/pdf/p69.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/pdf/p69.webp" data-k="p69" alt="课件 P69 绝对湿度"></span><span class="tc">课件 P69<br>H 与 H<sub>s</sub></span></button><button type="button" class="th" data-img="p70" data-cap="课件 P70 · 湿空气性质：相对湿度 φ、比容 v_H 与干燥原理"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/pdf/p70.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/pdf/p70.webp" data-k="p70" alt="课件 P70 相对湿度"></span><span class="tc">课件 P70<br>φ 与 v<sub>H</sub></span></button></div><div class="srchint">👆 点缩略图看整页原图（可双指放大）</div></div>
+
+  <div class="step"><span class="k">3</span><div class="t"><b>绝干料 G<sub>c</sub>。</b>这题给的是进料 G₁ = 20 kg/s，乘 (1−w₁)：<br>
+    G<sub>c</sub> = G₁(1−w₁) = 20 × (1 − 0.5) = 20 × 0.5 = 10 kg/s</div></div>
+
+  <div class="step"><span class="k">4</span><div class="t"><b>水分蒸发量 W（也就是第 3 问）。</b><br>
+    W = G<sub>c</sub>(X₁ − X₂) = 10 × (1 − 0.0101) = 10 × 0.98990 = 9.899 kg/s</div></div>
+  <div class="formula">W = G<sub>c</sub>(X<sub>1</sub> − X<sub>2</sub>) = 10 × (1 − 0.0101) = <b>9.899 kg/s</b></div>
+
+  <div class="step"><span class="k">5</span><div class="t"><b>空气消耗量 L（第 1 问）。</b>空气带走的水 = W：<br>
+    L = W/(H₂ − H₁) = 9.899/(0.02891 − 0.00557) = 9.899/0.02334 = 424.2 kg/s</div></div>
+  <div class="formula">L = <span class="frac"><span class="num">W</span><span class="den">H<sub>2</sub> − H<sub>1</sub></span></span> = <span class="frac"><span class="num">9.899</span><span class="den">0.02891 − 0.00557</span></span> = <b>424.2 kg/s</b></div>
+  <div class="note">手写答案写 424.85 kg/s：它把 H 舍入到 0.0289、0.0056 再相减（0.0233），所以略大 0.14%；用 0.0289 − 0.0056 得 424.85，用 4 位的 0.02891 − 0.00557 得 424.2，两个都算对。</div>
+  <div class="srcbox"><div class="srchd"><span class="fid">dry-f4</span><span class="ft">干燥器物料衡算 W、L、L₀ 与体积风量 V_湿 · 式(5-23)(5-24)</span></div><div class="srcrow"><button type="button" class="th" data-img="IMG_9676" data-cap="教材 p.289 · 5.2.2 干燥系统流程与物料衡算（W = L(H₂−H₁)）"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9676.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9676.webp" data-k="IMG_9676" alt="教材 p.289 干燥系统流程"></span><span class="tc">教材 p.289<br>流程与衡算</span></button><button type="button" class="th" data-img="IMG_9677" data-cap="教材 p.290 · 水分蒸发量 W、空气用量 L 与产品量 G₂ 的公式"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9677.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9677.webp" data-k="IMG_9677" alt="教材 p.290 W L G2 公式"></span><span class="tc">教材 p.290<br>W / L / G₂</span></button><button type="button" class="th" data-img="IMG_9678" data-cap="教材 p.291 · 例 5-6：冬夏新鲜空气风量对比"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/book/IMG_9678.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/book/IMG_9678.webp" data-k="IMG_9678" alt="教材 p.291 例5-6"></span><span class="tc">教材 p.291<br>例 5-6 风量</span></button><button type="button" class="th" data-img="p76" data-cap="课件 P76 · 干燥物料衡算：W、L、G₂ 公式与例题（手写标「考大题 10 分」）"><span class="box"><img src="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/thumbs/pdf/p76.webp" data-full="https://dook683a.github.io/huagong-yuanli-fpokn2/assets/pdf/p76.webp" data-k="p76" alt="课件 P76 W L G2 例题"></span><span class="tc">课件 P76<br>W/L/G₂ 例题</span></button></div><div class="srchint">👆 点缩略图看整页原图（可双指放大）</div></div>
+
+  <div class="step"><span class="k">6</span><div class="t"><b>干燥产品量 G₂（第 2 问）。</b>产品里还有 w₂ 的水，绝干料不变：<br>
+    G₂ = G<sub>c</sub>/(1 − w₂) = 10/(1 − 0.01) = 10/0.99 = 10.101 kg/s</div></div>
+  <div class="formula">G<sub>2</sub> = <span class="frac"><span class="num">G<sub>c</sub></span><span class="den">1 − w<sub>2</sub></span></span> = <span class="frac"><span class="num">10</span><span class="den">1 − 0.01</span></span> = <b>10.101 kg/s</b></div>
+
+  <div class="step"><span class="k">7</span><div class="t"><b>验算。</b>进 = 出：<br>
+    G₂ + W = 10.101 + 9.899 = 20.000 kg/s = G₁ ✓</div></div>
+  <div class="ok">两问对上了：G₁ = G₂ + W = 10.101 + 9.899 = 20 kg/s，蒸发掉的水正好是 9.899 kg/s。</div>
+</section>
+
+<section class="card" id="s-hui">
+  <h2><span class="no">复</span>两题同一个模板：背下这 5 步</h2>
+  <ul class="bl">
+    <li><b>第 1 步 · 湿基换干基：</b>X₁ = w₁/(1−w₁)，X₂ = w₂/(1−w₂)　<i>（dry-f3）</i></li>
+    <li><b>第 2 步 · 算绝干料：</b>给 G₁ 乘 (1−w₁)，给 G₂ 乘 (1−w₂)　<i>（dry-f3）</i></li>
+    <li><b>第 3 步 · 蒸发量：</b>W = G<sub>c</sub>(X₁ − X₂)　<i>（dry-f4）</i></li>
+    <li><b>第 4 步 · 空气量：</b>H 直接给 → 直接用；给 φ、p<sub>s</sub> → H = 0.622 φ p<sub>s</sub>/(P − φ p<sub>s</sub>)　<i>（dry-f1）</i>；然后 L = W/(H₂ − H₁)，L₀ = L(1 + H₀)　<i>（dry-f4）</i></li>
+    <li><b>第 5 步 · 要体积再加一步：</b>v<sub>H</sub> 按新鲜空气 (t₀, H₀) 算　<i>（dry-f2）</i> → V = L · v<sub>H</sub>　<i>（dry-f4）</i></li>
+  </ul>
+  <div class="tip"><b>第 1 题错在哪，一句话：</b>最后一步乘了 L₀ 而不是 L。两题的其他步骤都对。</div>
+</section>
+
+<section class="card" id="s-keng">
+  <h2><span class="no">坑</span>易错点（两题共 10 条）</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:5%">#</th><th style="width:30%">容易写成</th><th>为什么错</th><th style="width:30%">正确写法</th></tr>
+    <tr><td class="c">1</td><td>W = G₁(w₁ − w₂)</td><td>w 是湿基（分母是湿料总重），不能拿湿料量直接相减</td><td>W = G<sub>c</sub>(X₁ − X₂)</td></tr>
+    <tr><td class="c">2</td><td>G<sub>c</sub> = 4500 × (1 − 0.12)</td><td>4500 是产品 G₂，要用 w₂</td><td>G<sub>c</sub> = G₂(1 − w₂) = 4500×0.995</td></tr>
+    <tr><td class="c">3</td><td>V = L₀ · v<sub>H</sub></td><td>v<sub>H</sub> 是「每 kg 干气」连水汽的体积，乘 L₀ 会把水汽算两遍（就是手写答案的错）</td><td>V = L · v<sub>H</sub></td></tr>
+    <tr><td class="c">4</td><td>v<sub>H</sub> = (0.772 + 1.224 H)…</td><td>系数笔误（手写答案的错）</td><td>1.244（22.4/18 = 1.2444）</td></tr>
+    <tr><td class="c">5</td><td>v<sub>H</sub> 乘 273/(273+t)</td><td>温度越高气体越膨胀，体积越大</td><td>乘 (273 + t)/273</td></tr>
+    <tr><td class="c">6</td><td>第 1 题用 t₁ = 60 ℃ 算 v<sub>H</sub></td><td>v<sub>H</sub> 算的是「新鲜空气」的体积，用新鲜状态 t₀</td><td>用 t₀ = 20 ℃、H₀ = 0.015</td></tr>
+    <tr><td class="c">7</td><td>第 2 题 P 代 101.325</td><td>p<sub>s</sub> 给的是 Pa（3000、9000）</td><td>P = 101325 Pa（跟 p<sub>s</sub> 同单位）</td></tr>
+    <tr><td class="c">8</td><td>0.622 写成 18/22.4</td><td>0.622 = 18/29（水/空气摩尔质量）</td><td>直接背 0.622</td></tr>
+    <tr><td class="c">9</td><td>H 的分母当湿空气</td><td>H 基准是 1 kg 绝干气</td><td>kg 水 / kg 干气</td></tr>
+    <tr><td class="c">10</td><td>G₂ = G<sub>c</sub>(1 − w₂)</td><td>产品 = 绝干料 + 它带的水，是除以</td><td>G₂ = G<sub>c</sub>/(1 − w₂) = 10/0.99</td></tr>
+  </table></div>
+</section>
+
+<section class="card" id="s-f">
+  <h2><span class="no">源</span>站内公式 → 出处原图一览</h2>
+  <p class="lead">本页用到的 4 条公式全部取自复习站「必考核心」的干燥章（dry-f1 ~ dry-f4）；每条的原图出处都已经挂在上面各卡的 srcbox 里，点缩略图看整页。汇总如下：</p>
+  <div class="tblwrap"><table class="tbl fml">
+    <colgroup><col style="width:17%"><col style="width:48%"><col style="width:35%"></colgroup>
+    <tr><th>编号</th><th>公式（站内 4 条）</th><th>出处（教材 / 课件）</th></tr>
+    <tr><td><b>dry-f1</b></td><td>H = 0.622 φp<sub>s</sub>/(P − φp<sub>s</sub>)；φ = p<sub>v</sub>/p<sub>s</sub><br>式(5-2)~(5-5)</td><td>教材 p.276、277<br>课件 P69、P70</td></tr>
+    <tr><td><b>dry-f2</b></td><td>v<sub>H</sub> = (1/29 + H/18) × 22.4 × (273+t)/273 × (101.3/P)；c<sub>H</sub>、I<br>式(5-6)~(5-8b)</td><td>教材 p.277、278<br>课件 P70、P71</td></tr>
+    <tr><td><b>dry-f3</b></td><td>X = w/(1−w)；G<sub>c</sub> = G₁(1−w₁) = G₂(1−w₂)<br>式(5-18)~(5-20a)</td><td>教材 p.288、289<br>课件 P75</td></tr>
+    <tr><td><b>dry-f4</b></td><td>W = G<sub>c</sub>(X₁−X₂) = L(H₂−H₁)；L = W/(H₂−H₀)；L₀ = L(1+H₀)；V<sub>湿</sub> = L·v<sub>H0</sub><br>式(5-23)(5-24)</td><td>教材 p.289、290、291<br>课件 P76</td></tr>
+  </table></div>
+</section>
+
+<footer class="foot">
+  <p><b>公式口径：</b>全部按《化工原理（下册）》第 3 版 · 期末复习工作台「必考核心」干燥章 dry-f1 ~ dry-f4。</p>
+  <p><b>原图出处：</b>教材 p.276 / 277 / 278 / 288 / 289 / 290 / 291，课件 P69 / 70 / 71 / 75 / 76（均为复习站所拍原图，点缩略图看整页并放大）。</p>
+  <p><b>说明：</b>题目是按手写答案反推的（★ 是手稿明写的已知量）；手写答案第 1 题第 (3) 问的 V 用了 L₀·v<sub>H</sub>，且 v<sub>H</sub> 系数笔误成 1.224，页面里已经标出并给了复算。</p>
+  <p><b>站内出处：</b><a href="https://dook683a.github.io/huagong-yuanli-fpokn2/" target="_blank" rel="noopener">化工原理 · 期末复习工作台</a></p>
+</footer>
+
+</div>
+
+<div id="lb" aria-hidden="true">
+  <div class="lbtop"><span>原图出处 · 整页大图（点图片或空白处关闭）</span><button type="button" class="lbx" id="lb-x" aria-label="关闭">✕</button></div>
+  <img id="lb-img" alt="出处原图">
+  <div class="lbcap" id="lb-cap"></div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  function open(src, cap) { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('on'); lbImg.removeAttribute('src'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.th').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var im = b.querySelector('img');
+      open(im.getAttribute('data-full') || im.getAttribute('src'), b.getAttribute('data-cap'));
+    });
+  });
+  document.getElementById('lb-x').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbImg) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+</body>
+</html>
